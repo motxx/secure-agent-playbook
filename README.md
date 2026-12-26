@@ -34,17 +34,33 @@ Each **play** is a step-by-step security procedure with checklists, decision cri
 
 ## Quick Start
 
+**For reviews requiring explicit approval**, use this fork in a dedicated
+interactive Claude Code session in default permission mode. Disable any
+upstream copy first. After installation, check `/hooks` for the plugin's
+`PreToolUse` hook. If it is missing, stick to local file review.
+
+- Review the command, destination, redacted data and effects. Approve once
+  or decline. Retries and changed requests need fresh approval.
+- While enabled, the plugin also prompts outside reviews for shell commands,
+  Monitor, web tools, MCP and agent delegation. It runs a fixed local
+  `printf` to request confirmation. Subagents use local file tools only.
+- A prompt covers one tool call. It cannot inspect traffic inside a program.
+  Use network isolation for local scanners. Skip tools with uncontrolled
+  traffic. Model traffic and host background services are outside this hook.
+- Standalone skills and plays carry written instructions only. Use a host
+  with equivalent enforcement or limit them to offline manual review.
+
 **With Claude Code (recommended):**
 
 **Step 1** — Register the plugin marketplace:
 ```
-/plugin marketplace add OWASP/secure-agent-playbook
+/plugin marketplace add motxx/secure-agent-playbook
 ```
 
 **Step 2** — Install a skill set:
 ```
-/plugin install code-security-skills@agent-security-playbook
-/plugin install ai-security-skills@agent-security-playbook
+/plugin install code-security-skills@motxx-secure-agent-playbook
+/plugin install ai-security-skills@motxx-secure-agent-playbook
 ```
 
 **Step 3** — Use the skills by mentioning the task in conversation:
@@ -77,8 +93,8 @@ Claude will automatically activate the relevant skill based on context. See [Ski
 **Local development** — To test from a local clone instead of GitHub:
 ```
 /plugin marketplace add /path/to/agent-security-playbook
-/plugin install code-security-skills@agent-security-playbook
-/plugin install ai-security-skills@agent-security-playbook
+/plugin install code-security-skills@motxx-secure-agent-playbook
+/plugin install ai-security-skills@motxx-secure-agent-playbook
 ```
 
 **Without Claude Code:**
@@ -136,7 +152,7 @@ Agents are autonomous security specialists that invoke skills and produce struct
 "Use dependency-auditor to scan this project"
 ```
 
-**Team assessment** — with agent teams enabled, the team lead dispatches specialists in parallel and consolidates findings into a single report:
+**Team assessment** — the parent dispatches approved specialists using the team lead’s plan and consolidates findings into a single report:
 ```
 "Run a full security assessment of this project"
 ```
