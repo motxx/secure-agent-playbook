@@ -1,5 +1,5 @@
 {
-  "name": "agent-security-playbook",
+  "name": "motxx-secure-agent-playbook",
   "description": "OWASP Secure Agent Playbook — security skills for code analysis and AI/agent security",
   "owner": {
     "name": "Chris Maenner",
