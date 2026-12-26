@@ -74,21 +74,16 @@ upstream copy first. After installation, check `/hooks` for the plugin's
 
 Claude will automatically activate the relevant skill based on context. See [Skills Catalog](#skills-catalog) for all available skills and [Example Output](#example-output) for what the results look like.
 
-**Organization plugin** — For Claude organization admins installing via [Organization Plugins](https://claude.ai/admin-settings/plugins):
+**Build ZIPs in this fork**
 
-1. Go to the [latest release](https://github.com/OWASP/secure-agent-playbook/releases/latest)
-2. Download `secure-agent-playbook.zip` from the release assets
-3. Upload the zip at **Organization settings > Plugins > Add plugin**
+1. Open **Actions → Build review ZIPs → Run workflow** and choose the branch.
+2. Download the `secure-agent-playbook` artifact from the completed run and unpack it.
+3. For organization plugins, upload `secure-agent-playbook.zip` under **Organization settings → Plugins**.
+   For standalone skills, choose a ZIP from `skills/` under **Organization settings → Skills**.
 
-> **Note:** Do not use GitHub's "Download ZIP" button — it nests files in a subdirectory that the plugin validator rejects. Always use the release asset zip.
-
-**Organization skills** — For Claude organization admins uploading individual skills at [Organization settings > Skills](https://claude.ai/admin-settings/skills):
-
-1. Go to the [latest release](https://github.com/OWASP/secure-agent-playbook/releases/latest)
-2. Download the zip for each skill you want (e.g. `web-security-review.zip`)
-3. Upload it at **Organization settings > Skills > Upload a skill**
-
-> **Note:** The skills upload rejects zips with more than 200 files, so the full `secure-agent-playbook.zip` cannot be uploaded there — use the per-skill zips. To build them from a clone, run `scripts/package_skills.sh` and upload from `dist/skills/`.
+To build individual skills locally, run `scripts/package_skills.sh` and use
+`dist/skills/`. Pull requests check packaging without publishing artifacts.
+The manual workflow does not push commits, tags or releases.
 
 **Local development** — To test from a local clone instead of GitHub:
 ```
