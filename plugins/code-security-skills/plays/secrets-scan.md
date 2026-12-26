@@ -29,29 +29,25 @@ Use this skill when:
 
 ### 1. Run Automated Scanner
 
-Use available tools in order of preference:
+Propose one local Gitleaks scan in a network-isolated environment.
+Use a trusted installation with full redaction. Suppress stdout and stderr
+before they reach the agent. Exit 0 means no findings, 10 means potential
+leaks. Treat other statuses as incomplete scans. Substitute the approved
+local directory for the example path before asking.
 
-1. **trufflehog** (recommended — scans current files + git history):
-   ```bash
-   trufflehog filesystem --directory=<path> --json
-   trufflehog git file://<repo_path> --json  # includes git history
-   ```
+```bash
+gitleaks dir --redact=100 --exit-code=10 --no-banner ./src >/dev/null 2>&1
+```
 
-2. **gitleaks** (git-aware scanning):
-   ```bash
-   gitleaks detect --source=<path> --report-format=json --report-path=results.json
-   ```
-
-3. **detect-secrets** (Yelp's baseline-aware scanner):
-   ```bash
-   detect-secrets scan <path> --all-files
-   ```
-
-If no scanner is installed, proceed with manual analysis.
+For a separately approved history scan, use `git` instead of `dir` on an
+existing local checkout. Never fetch missing objects or test credentials.
+Do not store raw reports. For triage, ask the owner for sanitized rule IDs,
+paths and line numbers. If isolation or redaction is unavailable, use only
+that sanitized evidence and mark the scan as skipped.
 
 ### 2. Manual Pattern Analysis
 
-Search for these high-confidence patterns:
+Review sanitized evidence for these high-confidence patterns:
 
 #### API Keys & Tokens
 | Pattern | Service | Regex Hint |
@@ -96,7 +92,7 @@ For each detected secret:
    - Documentation examples
    - Base64-encoded non-secret data that matches key patterns
 
-2. **Is it active?** If possible:
+2. **Activity unknown unless confirmed by the owner.** Use local evidence only:
    - Check if the key format is currently valid for the service
    - Look for rotation evidence (was it replaced in a later commit?)
    - Check `.gitignore` — is the file supposed to be excluded?
